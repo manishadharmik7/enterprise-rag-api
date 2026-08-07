@@ -1,134 +1,112 @@
-📌 The 5-line version we'll keep at the top
+# Enterprise Agentic RAG API
 
-✅ Basic RAG + Production CRUD completed.
-✅ Conversation Memory + Streaming Responses completed and tested.
-🚀 NOW: GitHub + README + Resume update + START APPLYING.
-🔥 Then continue: Multi-doc → Hybrid Search → Reranking → LangGraph → Evaluation.
-☁️ Finally: PostgreSQL/Redis → Docker → AWS → production deployment.
+A production-style RAG API for asking questions over PDF documents, with source citations, conversation memory, and streaming responses.
 
+## 🚀 Features
 
-📌 CURRENT PROJECT STATUS — 7 Aug 2026
-✅ Phase 1 — Basic RAG — COMPLETED
-✅ FastAPI Project Structure
-✅ Settings / .env
-✅ PDF Loading — PyPDFLoader
-✅ Chunking — RecursiveCharacterTextSplitter
-✅ HuggingFace Embeddings
-✅ ChromaDB Vector Store
-✅ Semantic Retrieval
-✅ Groq LLM
-✅ Prompt Template
-✅ Complete RAG Pipeline
-✅ FastAPI Endpoints
-✅ Swagger Testing
+- PDF upload & automatic ingestion
+- Recursive text chunking
+- Hugging Face embeddings
+- ChromaDB vector search
+- Groq LLM
+- Source & page citations
+- Document list & delete APIs
+- Session-based conversation memory
+- Streaming responses
+- FastAPI + Swagger
+- Modular service architecture
+- Basic unit tests
 
-Status: ✔️ Complete
+## 🏗️ RAG Flow
 
-✅ Phase 2 — Production RAG — COMPLETED
-✅ Upload API
-✅ Store uploaded PDFs
-✅ Automatic ingestion after upload
-✅ Automatic indexing
-✅ document_id
-✅ Metadata preservation
-✅ Source citations
-✅ Page citations
-✅ Duplicate citation removal
-✅ Filename extraction
-✅ List Documents API
-✅ Delete Document API
-✅ File validation
-✅ Exception handling
-✅ Logging
-✅ Response models
-✅ Duplicate document handling/replacement
+```text
+PDF → Load → Chunk → Embed → ChromaDB
+                              ↓
+User Query → Retrieve → Context + Memory → Groq LLM
+                                              ↓
+                                  Answer + Sources
+```
 
-Status: ✔️ Complete
+## 🛠️ Tech Stack
 
-⭐ Phase 3 — Conversational RAG — COMPLETED
-Conversation Memory
-✅ session_id
-✅ Conversation history
-✅ save_message()
-✅ get_history()
-✅ format_history()
-✅ History passed to LLM
-✅ Same-session conversation tested successfully
-Streaming
-✅ ChatGroq.stream()
-✅ Python generator / yield
-✅ FastAPI StreamingResponse
-✅ /query/stream
-✅ Streaming tested successfully in Swagger
+**Python · FastAPI · LangChain · ChromaDB · Hugging Face · Groq · Pydantic · Pytest**
 
-Status: ✔️ Complete
+## 📂 Project Structure
 
-🚀 Phase 4 — Advanced Retrieval — NEXT
+```text
+enterprise-agentic-rag/
+├── app/
+│   ├── api/
+│   ├── config/
+│   ├── models/
+│   ├── services/
+│   └── utils/
+├── test/
+├── main.py
+├── pyproject.toml
+├── requirements.txt
+└── README.md
+```
 
-These are the features that will make the project much stronger for GenAI interviews.
+## 🔌 APIs
 
-Feature	Status
-Multi-document Retrieval	🔜 Next
-Metadata Filtering	🔜
-Hybrid Search	🔜
-BM25 + Vector Search	🔜
-Multi-Query Retrieval	🔜
-Query Rewriting	🔜
-Reranking	🔜
-Context Compression	🔜
-Parent-Child Retrieval	🔜
-Important retrieval problem we already observed
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/documents/upload` | Upload & index PDF |
+| GET | `/documents` | List documents |
+| DELETE | `/documents/{document_name}` | Delete document |
+| POST | `/query` | RAG question answering |
+| POST | `/query/stream` | Streaming RAG response |
 
-When we asked:
+Swagger:
 
-"What is RAG?"
+```text
+http://127.0.0.1:8000/docs
+```
 
-the retriever selected the food-recipe PDF because "Ragi" appeared in it.
+## 💬 Conversation Memory
 
-This is actually a great real-world example of why semantic retrieval alone isn't always sufficient.
+Uses `session_id` to maintain conversation history, allowing follow-up questions to use previous context.
 
-We'll use this later to explain:
+## ⚡ Streaming
 
-Vector search → semantic similarity
-BM25 → lexical/keyword matching
-Reranking → improve ordering of retrieved candidates
+Uses LangChain's LLM streaming with FastAPI `StreamingResponse` so responses can be sent to the client incrementally.
 
-🤖 Phase 5 — Agentic RAG
+## ▶️ Run Locally
 
-This is where the project becomes genuinely Agentic RAG rather than just RAG.
+```bash
+git clone https://github.com/manishadharmik7/enterprise-agentic-rag.git
+cd enterprise-agentic-rag
 
-Feature	Status
-LangGraph	🔜
-Agent Workflow	🔜
-Tool Calling	🔜
-Retrieval Agent	🔜
-Response Agent	🔜
-Planner / Router	🔜
-Reflection / Self-check	🔜
-Human-in-the-loop	🔜
+python -m venv .venv
+.venv\Scripts\activate
 
-We'll focus particularly on LangGraph state, nodes, edges, conditional routing, tool calling and checkpointing, because those are interview-relevant.
+pip install -r requirements.txt
 
-📊 Phase 6 — Evaluation & Observability
-Feature	Status
-RAG Evaluation	🔜
-Retrieval Evaluation	🔜
-Faithfulness	🔜
-Answer Relevance	🔜
-Context Relevance	🔜
-Tracing	🔜
-Observability	🔜
-Token/Latency Tracking	🔜
-Logging	✅ Basic
-Unit Tests	🔶 Basic
-Integration Tests	🔜
-☁️ Phase 7 — Production Deployment
-Feature	Status
-Docker	🔜
-Docker Compose	🔜
-PostgreSQL	🔜
-Redis	🔜
-Persistent Conversation Memory	🔜
-AWS Deployment	🔜
-CI/CD	🔜
-Monitoring	🔜
+uvicorn main:app --reload
+```
+
+Create a `.env` file using `.env.example` and add your Groq API key.
+
+## 🧪 Tests
+
+```bash
+pytest
+```
+
+## 🔮 Next Improvements
+
+- Multi-document retrieval
+- Metadata filtering
+- Hybrid Search (BM25 + Vector)
+- Reranking
+- Query rewriting
+- LangGraph agent workflow
+- Evaluation & observability
+- PostgreSQL / Redis memory
+- Docker
+- AWS deployment
+
+## 👩‍💻 Author
+
+**Manisha Dharmik**
