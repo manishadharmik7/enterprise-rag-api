@@ -1,4 +1,5 @@
 from langchain_huggingface import HuggingFaceEmbeddings
+from app.config.settings import EMBEDDING_MODEL
 
 def get_embedding_model():
     """
@@ -9,7 +10,7 @@ def get_embedding_model():
     """
 
     embedding_model = HuggingFaceEmbeddings(
-        model_name="sentence-transformers/all-MiniLM-L6-v2"
+        model_name=EMBEDDING_MODEL
     )
 
     return embedding_model

@@ -4,14 +4,8 @@ from dotenv import load_dotenv
 # Load Environment Variables
 load_dotenv()
 
-# API Keys
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-
-# LLM Configuration
-# LLM_MODEL = "gpt-4o-mini"
-
 # Embedding Configuration
-EMBEDDING_MODEL = "text-embedding-3-small"
+EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
 # Text Chunking
 CHUNK_SIZE = 1000
@@ -24,4 +18,4 @@ CHROMA_COLLECTION_NAME = "enterprise_documents"
 TOP_K_RESULTS = 3
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.1-8b-instant")
+LLM_MODEL = os.getenv("LLM_MODEL",  "openai/gpt-oss-20b")
