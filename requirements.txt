@@ -2,7 +2,6 @@ fastapi
 uvicorn
 langchain
 langchain-community
-langchain-openai
 langchain-chroma
 pypdf
 python-dotenv
@@ -11,3 +10,9 @@ chromadb
 langchain-huggingface
 langchain-groq
 sentence-transformers
+rank-bm25
+langchain-text-splitters
+
+# development
+pytest
+httpx

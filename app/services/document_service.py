@@ -1,43 +1,31 @@
-import os
-from langchain_chroma import Chroma
-
-from app.config import settings
-from app.config.settings import VECTOR_DB_PATH
-from app.services.embeddings import get_embedding_model
+from app.services.vectorstore import document_name_of, get_vector_store
 
 
-def list_documents():
+def list_documents() -> list[dict]:
+    """
+    List indexed documents with their page and chunk counts.
+    """
+    data = get_vector_store().get(include=["metadatas"])
 
-    embedding_model = get_embedding_model()
+    summary: dict[str, dict] = {}
 
-    vector_store = Chroma(
-        collection_name=settings.CHROMA_COLLECTION_NAME,
-        persist_directory=VECTOR_DB_PATH,
-        embedding_function=embedding_model,
-    )
+    for metadata in data["metadatas"]:
+        name = document_name_of(metadata)
 
-    existing_data = vector_store.get()
-
-    documents_dict = {}
-
-    for metadata in existing_data["metadatas"]:
-
-        document_name = os.path.basename(metadata["source"])
-
-        if document_name not in documents_dict:
-            documents_dict[document_name] = 1
-        else:
-            documents_dict[document_name] += 1
-
-    result = []
-
-    for document_name, pages in documents_dict.items():
-
-        result.append(
-            {
-                "document_name": document_name,
-                "pages": pages
-            }
+        entry = summary.setdefault(
+            name,
+            {"document_name": name, "pages": set(), "chunks": 0},
         )
+        entry["chunks"] += 1
 
-    return result
+        if "page" in metadata:
+            entry["pages"].add(metadata["page"])
+
+    return [
+        {
+            "document_name": entry["document_name"],
+            "pages": len(entry["pages"]),
+            "chunks": entry["chunks"],
+        }
+        for entry in summary.values()
+    ]

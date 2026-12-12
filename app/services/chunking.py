@@ -1,15 +1,16 @@
 from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-def split_documents(documents: list[Document]) -> list[Document]:
-    chunk_size=1000
-    chunk_overlap=200
+from app.config.settings import CHUNK_OVERLAP, CHUNK_SIZE
 
+
+def split_documents(documents: list[Document]) -> list[Document]:
+    """
+    Split pages into overlapping chunks. Page metadata is kept on every chunk.
+    """
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=chunk_size,
-        chunk_overlap=chunk_overlap,
+        chunk_size=CHUNK_SIZE,
+        chunk_overlap=CHUNK_OVERLAP,
     )
 
-    split_docs = splitter.split_documents(documents)
-
-    return split_docs
+    return splitter.split_documents(documents)

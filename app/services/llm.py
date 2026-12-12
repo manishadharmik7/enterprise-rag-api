@@ -1,17 +1,17 @@
+from functools import lru_cache
+
 from langchain_groq import ChatGroq
 
 from app.config.settings import GROQ_API_KEY, LLM_MODEL
 
 
-def get_llm():
+@lru_cache(maxsize=1)
+def get_llm() -> ChatGroq:
     """
-    Load and return the LLM.
+    Create the LLM client once and reuse it.
     """
-
-    llm = ChatGroq(
+    return ChatGroq(
         api_key=GROQ_API_KEY,
         model=LLM_MODEL,
         temperature=0,
     )
-
-    return llm

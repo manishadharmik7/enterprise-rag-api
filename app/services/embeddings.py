@@ -1,16 +1,16 @@
+from functools import lru_cache
+
 from langchain_huggingface import HuggingFaceEmbeddings
+
 from app.config.settings import EMBEDDING_MODEL
 
-def get_embedding_model():
+
+@lru_cache(maxsize=1)
+def get_embedding_model() -> HuggingFaceEmbeddings:
     """
-    Load and return the embedding model.
+    Load the embedding model once and reuse it.
 
-    Returns:
-        HuggingFaceEmbeddings: Embedding model used for generating vector embeddings.
+    Loading a sentence-transformers model takes seconds, so it must not
+    happen on every request.
     """
-
-    embedding_model = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
-    )
-
-    return embedding_model
+    return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
