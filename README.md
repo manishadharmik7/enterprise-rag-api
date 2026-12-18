@@ -1,4 +1,4 @@
-# Enterprise Agentic RAG API
+# Enterprise RAG API
 
 A RAG API for asking questions over PDF documents. It uses hybrid search (vector + BM25) and returns answers with source and page citations. It also supports conversation memory and streaming responses.
 
